@@ -1,0 +1,285 @@
+/* --- CORE VARIABLES --- */
+:root {
+  --lpu-red: #800000;
+  --lpu-dark: #600000;
+  --lpu-gold: #FFD700;
+  --bg: #ffffff;
+  --muted: #666;
+  --radius: 14px;
+  --maxw: 420px;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(180deg, #f0f4f8 0%, #ffffff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Prevents scrolling on mobile during transitions */
+}
+
+/* --- STANDARD APP CONTAINER --- */
+/* Used for Dashboard, Queue, Payment, etc. */
+.app {
+  width: 100%;
+  max-width: var(--maxw);
+  min-height: 600px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2; /* Sits above background shapes */
+}
+
+/* --- TRANSPARENT APP MODE --- */
+/* Used for Login/Register to let the red background show through */
+.app.ghost-mode {
+  background: transparent;
+  box-shadow: none;
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+}
+
+/* --- HEADER & NAVIGATION --- */
+.header {
+  background: linear-gradient(90deg, var(--lpu-red), var(--lpu-dark));
+  color: white;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--lpu-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--lpu-red);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.h-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* --- CONTAINERS & CARDS --- */
+.container {
+  padding: 18px;
+  flex: 1;
+  overflow: auto;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  margin-bottom: 12px;
+}
+
+/* --- BUTTONS & INPUTS --- */
+.input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  background: var(--lpu-red);
+  color: white;
+  box-shadow: 0 6px 14px rgba(128, 0, 0, 0.12);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #eee;
+  color: var(--muted);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* --- UTILITIES --- */
+.row { display: flex; gap: 10px; }
+.center { display: flex; align-items: center; justify-content: center; }
+.center-vertical { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+.small { font-size: 13px; color: var(--muted); }
+.small-muted { font-size: 12px; color: #999; margin-top: 6px; }
+.token { font-weight: 800; font-size: 28px; color: var(--lpu-red); }
+.note { font-size: 12px; color: #444; margin-top: 8px; }
+.footer { padding: 12px; text-align: center; border-top: 1px solid #fafafa; }
+
+/* --- NEW LOGIN / LANDING PAGE STYLES --- */
+
+/* The red geometric shape at the top */
+.bg-shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65vh;
+  background: linear-gradient(135deg, #a80000 0%, #600000 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 40px;
+}
+
+/* The faint dots overlay */
+.bg-pattern {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  opacity: 0.1;
+  background-image: radial-gradient(#fff 2px, transparent 2px);
+  background-size: 30px 30px;
+}
+
+/* The floating white card */
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 380px;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  position: relative;
+  margin-top: 15vh; /* Pushes card down to overlap the red shape */
+}
+
+/* Typography for Login */
+.welcome-text {
+  color: var(--lpu-red);
+  font-weight: 800;
+  font-size: 32px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 13px;
+  margin-top: 8px;
+  margin-bottom: 30px;
+}
+
+/* Clean Input Fields */
+.custom-input {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #f9f9f9;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.custom-input:focus {
+  border-color: var(--lpu-red);
+  background: #fff;
+}
+
+/* Big Red Button */
+.custom-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--lpu-red);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(128, 0, 0, 0.3);
+  transition: transform 0.1s;
+}
+
+.custom-btn:active {
+  transform: scale(0.98);
+}
+
+.footer-link {
+  display: block;
+  margin-top: 15px;
+  font-size: 12px;
+  color: #888;
+  text-decoration: none;
+}
+.footer-link:hover { text-decoration: underline; }
+
+/* Responsive adjustments */
+@media (max-width: 420px) {
+  .app:not(.ghost-mode) {
+    height: 100vh;
+    border-radius: 0;
+  }
+  .bg-shape {
+    height: 55vh;
+  }
+  .login-card {
+    margin-top: 10vh;
+    padding: 30px 20px;
+  }
+}
+
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  background: white;
+  color: var(--lpu-red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.brand-text h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.brand-text p { margin: 0; font-size: 12px; opacity: 0.8; }
+
+
+

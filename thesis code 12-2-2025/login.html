@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>LPU Queue — Login</title>
+  <link rel="stylesheet" href="stylelogin.css">
+</head>
+<body>
+
+  <!-- Background Layer -->
+  <div class="bg-shape">
+    <div class="bg-pattern"></div>
+    <div style="color:rgba(255,255,255,0.2); font-weight:900; font-size:40px; margin-top:20px;">LPU MANILA</div>
+  </div>
+
+  <!-- Main Content Container with "ghost-mode" to be transparent -->
+  <div class="app ghost-mode">
+    <div class="container center" style="overflow:visible;">
+      
+      <div class="login-card">
+        <h1 class="welcome-text">Welcome<br>LPU!</h1>
+        <p class="subtitle">Decentralized Cashier & Queue Platform</p>
+
+        <form onsubmit="doLogin(event)">
+          <input id="studentId" class="custom-input" placeholder="Student Number / Admin ID" required />
+          <input id="studentName" class="custom-input" placeholder="Full Name" required />
+          
+          <button type="submit" class="custom-btn">Login</button>
+        </form>
+
+        <a href="#" class="footer-link" onclick="navigate('register.html')">Create a Student Account</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="loginregisterscript.js"></script>
+</body>
+</html>

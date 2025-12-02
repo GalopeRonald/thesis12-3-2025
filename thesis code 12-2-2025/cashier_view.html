@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LPU Queue — Cashier View</title>
+  <link rel="stylesheet" href="cashier_view.css">
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="brand">
+      <!-- UPDATED LOGO -->
+      <div class="brand-logo">
+        <img src="brandlogo.png" alt="LPU Logo">
+      </div>
+      <div class="brand-text">
+        <h2>LPU Queue</h2>
+        <p>Decentralized</p>
+      </div>
+    </div>
+
+    <a href="index.html" class="nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </a>
+
+    <a href="student_view.html" class="nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Student View
+    </a>
+
+    <a href="cashier_view.html" class="nav-item active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Cashier View
+    </a>
+
+    <a href="admin_view.html" class="nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Superadmin
+    </a>
+  </div>
+
+  <div class="main-content">
+    
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      
+      <div class="card serving-card">
+        <div class="serving-label">Currently Serving</div>
+        <div class="serving-number" id="displayNumber">A-102</div>
+        
+        <button class="btn-next" onclick="callNext()">
+          CALL NEXT 
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="ledger-header">
+          <div class="ledger-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <div>
+              <div>Blockchain Ledger</div>
+              <div style="font-size:12px; color:#aaa; font-weight:400;">Immutable Record of Payments</div>
+            </div>
+          </div>
+          <button class="btn-ai">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            Analyze Queue (AI)
+          </button>
+        </div>
+
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Student ID</th>
+              <th>Proof (Hash)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody">
+            <tr>
+              <td>A-104</td>
+              <td>2023-1004</td>
+              <td><a href="#" class="hash-link">0x1d...4E</a></td>
+              <td><span class="status-badge status-waiting">WAITING</span></td>
+            </tr>
+            <tr>
+              <td>A-103</td>
+              <td>2023-1003</td>
+              <td><a href="#" class="hash-link">0x9c...3D</a></td>
+              <td><span class="status-badge status-waiting">WAITING</span></td>
+            </tr>
+            <tr>
+              <td>A-102</td>
+              <td>2023-1002</td>
+              <td><a href="#" class="hash-link">0x8b...2C</a></td>
+              <td><span class="status-badge status-served">SERVED</span></td>
+            </tr>
+            <tr>
+              <td>A-101</td>
+              <td>2023-1001</td>
+              <td><a href="#" class="hash-link">0x7a...9F</a></td>
+              <td><span class="status-badge status-served">SERVED</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="right-panel">
+      
+      <div class="panel-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Next In Line
+      </div>
+
+      <div class="queue-item">
+        <div>
+          <div class="q-number">A-103</div>
+          <div class="q-id">2023-1003</div>
+        </div>
+        <div class="q-tag">WAITING</div>
+      </div>
+
+      <div class="queue-item">
+        <div>
+          <div class="q-number">A-104</div>
+          <div class="q-id">2023-1004</div>
+        </div>
+        <div class="q-tag">WAITING</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    let currentNumber = 102;
+
+    function callNext() {
+      currentNumber++;
+      const nextStr = "A-" + currentNumber;
+      document.getElementById('displayNumber').innerText = nextStr;
+      alert("Smart Contract Call: Serving " + nextStr);
+    }
+  </script>
+
+</body>
+</html>

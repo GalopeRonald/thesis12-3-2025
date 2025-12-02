@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LPU Queue — Portal</title>
+  <link rel="stylesheet" href="styleportal.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="brand">
+      <img src="brandlogo.png" alt="LPU Logo">
+      <div class="brand-text">
+        <h2>LPU Queue</h2>
+        <p>Decentralized</p>
+      </div>
+    </div>
+
+    <!-- MAIN MENU LINKS -->
+    <a href="index.html" class="nav-item active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      Home
+    </a>
+
+    <a href="login.html" class="nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      Student View
+    </a>
+
+    <!-- FIXED: Added href to cashier_view.html -->
+    <a href="cashier_view.html" class="nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      Cashier View
+    </a>
+
+    <!-- FIXED: Added href to admin_view.html -->
+    <a href="admin_view.html" class="nav-item">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      Superadmin
+    </a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    
+    <div class="hero-section">
+      <div class="hero-logo">L</div>
+      <h1 class="hero-title">Decentralized Queue & Payment</h1>
+      <p class="hero-sub">Secure, immutable, and efficient transaction processing powered by Polygon Smart Contracts.</p>
+    </div>
+
+    <div class="grid-container">
+      
+      <!-- Student Card -->
+      <a href="login.html" class="portal-card">
+        <div class="icon-circle icon-student">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="card-title">Student</div>
+        <div class="card-desc">Pay Tuition & Get Ticket</div>
+      </a>
+
+      <!-- FIXED: Changed DIV to A tag and added link -->
+      <a href="cashier_view.html" class="portal-card">
+        <div class="icon-circle icon-cashier">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="card-title">Cashier</div>
+        <div class="card-desc">Manage & Verify</div>
+      </a>
+
+    </div>
+
+    <!-- FIXED: Changed DIV to A tag and added link -->
+    <a href="admin_view.html" class="portal-card card-wide">
+      <div class="card-wide-content">
+        <div class="icon-circle icon-admin">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div style="text-align: left;">
+          <div class="card-title">Superadmin Portal</div>
+          <div class="card-desc">System Monitoring & Audits</div>
+        </div>
+      </div>
+      <div style="color:#cbd5e0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+    </a>
+
+  </div>
+
+</body>
+</html>
